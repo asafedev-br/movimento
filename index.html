@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>movimento: padrões de animação sem dependências</title>
+<meta name="description" content="Easing, mola, letreiro, botão magnético, revelação por linhas, FLIP e View Transitions em JavaScript puro, com demonstração viva e código para copiar.">
+<meta name="theme-color" content="#f6f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='6' cy='16' r='4' fill='%2373c2ee'/%3E%3Ccircle cx='15' cy='16' r='5' fill='%2373c2ee'/%3E%3Ccircle cx='25' cy='16' r='6' fill='%23d7301f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Red+Hat+Mono:wght@400..600&family=Schibsted+Grotesk:wght@400..700&display=swap">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a class="skip" href="#padroes">Pular para os padrões</a>
+<header class="bar">
+  <a class="brand" href="#topo">movimento</a>
+  <nav aria-label="Padrões">
+    <a href="#easing">Easing</a><a href="#mola">Mola</a><a href="#letreiro">Letreiro</a><a href="#magnetico">Magnético</a><a href="#linhas">Linhas</a><a href="#flip">FLIP</a><a href="#transicao">Transição</a>
+  </nav>
+  <a class="repo" href="https://github.com/asafedev-br/movimento">GitHub</a>
+</header>
+
+<main id="topo">
+  <section class="hero">
+    <h1><span class="sr-only">movimento</span><span id="word" aria-hidden="true">movimento</span></h1>
+    <p class="lead">Sete padrões de animação em JavaScript puro. Cada um com a matemática testada, uma demonstração que você pode mexer e o código para copiar.</p>
+    <p class="hint">Passe o ponteiro ou o dedo pelas letras. <button type="button" id="drop" class="btn">Soltar de novo</button></p>
+  </section>
+
+  <div id="padroes">
+  <section class="pattern" id="easing">
+    <div class="about">
+      <h2>Easing</h2>
+      <p>A curva decide o caráter do movimento. As marcas abaixo da pista mostram onde o objeto está a cada quadro: juntas é lento, separadas é rápido.</p>
+      <div class="chips" id="curves" role="group" aria-label="Curva"></div>
+      <output class="value" id="bezier"></output>
+      <div class="code" data-files="src/core/easing.js"></div>
+    </div>
+    <div class="stage">
+      <svg id="plot" viewBox="-10 -40 220 280" role="img" aria-label="Gráfico da curva: tempo na horizontal, progresso na vertical"><path class="guide" d="M0 200H200M0 0H200M0 0V200M200 0V200"/><path id="curve" class="drawn"/></svg>
+      <div class="track" aria-hidden="true"><div id="ticks"></div><i id="ball"></i></div>
+    </div>
+  </section>
+
+  <section class="pattern" id="mola">
+    <div class="about">
+      <h2>Mola</h2>
+      <p>Sem duração fixa: rigidez e amortecimento definem o ritmo, e interromper no meio continua suave. Arraste o disco e solte.</p>
+      <label>Rigidez <output id="k-out"></output><input type="range" id="k" min="40" max="600" value="260"></label>
+      <label>Amortecimento <output id="c-out"></output><input type="range" id="c" min="4" max="60" value="11"></label>
+      <div class="code" data-files="src/core/spring.js src/dom/spring-to.js src/dom/env.js"></div>
+    </div>
+    <div class="stage">
+      <svg id="springplot" viewBox="0 -10 300 130" preserveAspectRatio="none" role="img" aria-label="Resposta da mola ao longo de um segundo e meio"><path class="guide" d="M0 50H300"/><path id="springline" class="drawn"/></svg>
+      <div class="pad" id="pad"><button type="button" id="puck" aria-label="Disco preso na mola. Arraste, ou pressione Enter para arremessar."></button></div>
+    </div>
+  </section>
+
+  <section class="pattern wide" id="letreiro">
+    <div class="about">
+      <h2>Letreiro ligado ao scroll</h2>
+      <p>Anda sozinho, acelera com a rolagem e inverte quando você sobe. Pausa fora da tela.</p>
+      <div class="code" data-files="src/dom/marquee.js src/core/marquee.js src/dom/env.js"></div>
+    </div>
+    <div class="stage flush"><div class="viewport"><div class="run" id="run"><span>role a página &#8595; role de volta &#8593;&nbsp;</span></div></div></div>
+  </section>
+
+  <section class="pattern" id="magnetico">
+    <div class="about">
+      <h2>Botão magnético</h2>
+      <p>Aproxime o mouse: o botão vem até ele e volta com mola. No toque fica parado, porque não existe aproximação.</p>
+      <div class="code" data-files="src/dom/magnetic.js src/core/magnetic.js src/dom/spring-to.js src/core/spring.js src/dom/env.js"></div>
+    </div>
+    <div class="stage center"><button type="button" class="big magnet">Chegue perto</button><button type="button" class="round magnet" aria-label="Mais">+</button></div>
+  </section>
+
+  <section class="pattern" id="linhas">
+    <div class="about">
+      <h2>Revelação por linhas</h2>
+      <p>Usa as quebras reais do navegador, em qualquer largura. O leitor de tela recebe a frase inteira e, no fim, o HTML volta ao normal.</p>
+      <button type="button" class="btn" id="replay">Repetir</button>
+      <div class="code" data-files="src/dom/reveal.js src/core/lines.js src/dom/env.js"></div>
+    </div>
+    <div class="stage center"><p class="quote" id="quote">Animação não é enfeite. É o que conta de onde algo veio, para onde foi e o quanto pesa.</p></div>
+  </section>
+
+  <section class="pattern" id="flip">
+    <div class="about">
+      <h2>Reordenar com FLIP</h2>
+      <p>Mede antes, muda o DOM, mede depois e anima só a diferença. O layout continua sendo do CSS.</p>
+      <div class="chips"><button type="button" class="btn" id="shuffle">Embaralhar</button><button type="button" class="btn" id="layout" aria-pressed="false">Ver em lista</button></div>
+      <div class="code" data-files="src/dom/flip.js src/core/flip.js src/dom/env.js"></div>
+    </div>
+    <div class="stage"><ul class="tiles" id="tiles"><li>Apelo</li><li>Arco</li><li>Atraso</li><li>Exagero</li><li>Peso</li><li>Ritmo</li></ul></div>
+  </section>
+
+  <section class="pattern" id="transicao">
+    <div class="about">
+      <h2>Transição de página</h2>
+      <p>View Transitions: o item clicado se transforma no título do detalhe. Sem suporte no navegador, troca na hora e nada quebra.</p>
+      <p class="value" id="vt-support"></p>
+      <div class="code" data-files="src/dom/transition.js src/dom/env.js"></div>
+    </div>
+    <div class="stage" id="app" aria-live="polite"></div>
+  </section>
+  </div>
+</main>
+
+<footer>
+  <p>Licença MIT. Sem dependências, sem build. Com “reduzir movimento” ligado no sistema, as animações são desligadas.</p>
+  <a href="https://github.com/asafedev-br/movimento">Código no GitHub</a>
+</footer>
+<p class="sr-only" role="status" id="status"></p>
+<script type="module" src="main.js"></script>
+</body>
+</html>
